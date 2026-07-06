@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP4 오디오 전용 플레이어</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent-color: #1db954; /* 스포티파이 그린 스타일 */
+            --text-color: #ffffff;
+            --text-dim: #b3b3b3;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .player-container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            width: 350px;
+            text-align: center;
+        }
+
+        .album-art {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #434343, #000000);
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .file-info {
+            margin-bottom: 25px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .status {
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        /* 파일 커스텀 업로드 버튼 */
+        .file-label {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: black;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .file-label:hover {
+            transform: scale(1.05);
+            background-color: #1ed760;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        /* 표준 HTML 오디오 플레이어 커스텀 스타일 인터페이스 */
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="player-container">
+    <div class="album-art">🎵</div>
+    
+    <div class="file-info">
+        <div id="file-name" class="title">보이스 / 음악 파일 선택</div>
+        <div id="play-status" class="status">MP4 파일을 준비해주세요.</div>
+    </div>
+
+    <label for="mp4-input" class="file-label">MP4 파일 불러오기</label>
+    <input type="file" id="mp4-input" accept="video/mp4">
+
+    <audio id="audio-player" controls></audio>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
